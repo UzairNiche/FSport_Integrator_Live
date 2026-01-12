@@ -1,0 +1,63 @@
+<div class="row page-titles">
+  <div class="col-md-12">
+    <a class="btn btn-primary float-right" href="/store/label-list"
+      ><i class="fas fa-list"></i>&nbsp; Label List</a
+    >
+  </div>
+</div>
+<div class="card">
+  <div class="card-body">
+    <div class="d-md-flex no-block align-items-center">
+      <div>
+        <h4 class="card-title">Label</h4>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-sm-8">
+        <form class="form" action="/store/save-label" id="formData">
+          <% if(data.id) { %>
+          <input name="id" value="<%=data.id%>" type="hidden" />
+          <% } %>
+          <div class="form-group row">
+            <div class="col-md-6">
+              <label for="name" class="col-form-label">Shop</label>
+              <select class="form-control" name="storeId" id="storeId">
+                <option value="">Select Store</option>
+                <% for ( var i = 0; i < store.length; i++ ) { var selected = (
+                data && data.storeId == store[i].id ) ? "selected" : ""; %>
+                <option value="<%=store[i].id %>" <%=selected %>
+                  ><%=store[i].name %>
+                </option>
+                <% } %>
+              </select>
+            </div>
+
+            <div class="col-md-6">
+              <label for="label" class="col-form-label">Label</label>
+              <input
+                class="form-control"
+                name="label"
+                type="text"
+                id="label"
+                value="<%=data.label%>"
+              />
+            </div>
+          </div>
+          <div class="form-group row">
+            <div class="col-md-12">
+              <label class="custom-control custom-checkbox">
+                <input type="checkbox" class="custom-control-input"
+                name="status" id="status" data-ref="status" <%=data.status == 1 && 'checked'%> />
+                <span class="custom-control-label">Active</span>
+              </label>
+            </div>
+          </div>
+
+          <button class="btn btn-primary" id="submitBtn" type="submit">
+            Save
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

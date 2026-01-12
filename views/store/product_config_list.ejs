@@ -1,0 +1,114 @@
+<div class="row page-titles">
+    <div class="col-md-12">
+        <a class="btn btn-primary float-right" href="/store/add-product-config">
+            <i class="fas fa-plus"></i> Add Product Config</a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-body">
+                <h4 class="card-title">Product Configuration</h4>
+                <div class="table-responsive">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th scope="col">Store Name</th>
+                                <th scope="col">Style Description</th>
+                                <th scope="col">Stock</th>
+                                <th scope="col">Created On</th>
+                                <th scope="col">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% if (data.length> 0 ) { %>
+                                <% data.forEach(item=> { %>
+
+                                    <tr>
+                                        <td>
+                                            <%=item.store.name%>
+                                                <%=item.store.url && `(${item.store.url})`%>
+                                        </td>
+                                        <td>
+                                            <%=(item.description==1 ? 'Continuous' :'Once') %>
+                                        </td>
+                                        <td>
+                                            <%=(item.stock==1 ? 'Continuous' :'Once') %>
+                                        </td>
+                                        <td>
+                                            <%=dateView(item.createdAt)%>
+                                        </td>
+                                        <td>
+                                            <a class="btn btn-primary" href="/store/edit-product-config/<%=item.id%>">
+                                                Edit
+                                            </a>
+                                        </td>
+                                    </tr>
+                                    <% })} else { %>
+                                        <tr>
+                                            <td colspan="5">No Record Found</td>
+                                        </tr>
+                                        <% } %>
+                        </tbody>
+                    </table>
+                    <nav aria-label="Page navigation example pagination-div">
+                        <ul class="pagination justify-content-center pagination">
+                            <% if(Number(page_id)> 1){%>
+                                <li class="page-item ">
+                                    <a class="page-link" href="/store/product-config?page=<%=Number(page_id)-1%>" tabindex="-1">Previous</a>
+                                </li>
+                                <% } %>
+                                    <% for(let i=1;i<=Math.ceil(totalPages/10) && Math.ceil(totalPages/10) !=1;i++) {%>
+                                        <li class="page-item list">
+
+                                            <% if(i==page_id){%>
+                                                <a class="page-link active-button" href="/store/product-config?page=<%=i%>">
+                                                    <%= i%>
+                                                </a>
+                                                <%} else { %>
+                                                    <% if((Number(page_id)==1 && i <=(Number(page_id)+4)) ||
+                                                        (Number(page_id)==2 && i <=(Number(page_id)+3)) || (i
+                                                        <=(Number(page_id)+2) && i>=(Number(page_id)-2) ) ||
+                                                        (Number(page_id)+4 > Math.ceil(totalPages/10) && i
+                                                        < (Number(page_id)+(4-((Number(page_id)+4)
+                                                            %Math.ceil(totalPages/10)))) && i>= (Number(page_id) -
+                                                            ((Number(page_id)+4)
+                                                            %Math.ceil(totalPages/10))) )){ %>
+
+                                                        <a class="page-link" id="page<%=page_id%>" href="/store/product-config?page=<%=i%>">
+                                                            <%= i%>
+                                                        </a>
+                                                        <% }%>
+                                                            <%}%>
+
+                                        </li>
+                                        <%}%>
+                                            <% if(Number(page_id) < Math.ceil(totalPages/10)){%>
+                                                <li class="page-item">
+                                                    <a class="page-link" id="nextPageId" href="/store/product-config?page=<%=Number(page_id)+1%>">Next</a>
+                                                </li>
+                                                <% } %>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    $(function() {
+        $("#datepickerfrom").datepicker({
+            dateFormat: "yy-mm-dd"
+        });
+        $("#datepickerto").datepicker({
+            dateFormat: "yy-mm-dd"
+        });
+    });
+</script>
+<style>
+    .active-button {
+        background: #1e88e5;
+        color: #fff;
+    }
+</style>

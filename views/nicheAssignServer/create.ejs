@@ -1,0 +1,63 @@
+<div class="row page-titles">
+  <div class="col-md-12">
+    <a class="btn btn-primary float-right" href="/niche/assign-server-list"
+      ><i class="fas fa-list"></i>&nbsp; Niche Server List</a
+    >
+  </div>
+</div>
+<div class="card">
+  <div class="card-body">
+    <div class="d-md-flex no-block align-items-center">
+      <div>
+        <h4 class="card-title">Assign Niche Server</h4>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-sm-8">
+        <form class="form" action="/niche/save-assign-server" id="formData">
+          <% if(data.id) { %>
+          <input name="id" value="<%=data.id%>" type="hidden" />
+          <% } %>
+          <div class="form-group row">
+            <div class="col-md-6">
+              <label for="name" class="col-form-label">Shop</label>
+              <select class="form-control" name="store_id" id="store_id">
+                <option value="">Select Store</option>
+                <% for ( var i = 0; i < store.length; i++ ) { var selected = (
+                data && data.store_id == store[i].id ) ? "selected" : ""; %>
+                <option value="<%=store[i].id %>" <%=selected %>
+                  ><%=store[i].name%> <%=store[i].url && `(${store[i].url})`%>
+                </option>
+                <% } %>
+              </select>
+            </div>
+
+            <div class="col-md-6">
+              <label for="niche-server" class="col-form-label"
+                >Niche Server</label
+              >
+              <select
+                class="form-control"
+                name="niche_server_id"
+                id="niche_server_id"
+              >
+                <option value="">Select Niche Server</option>
+                <% for ( var j = 0; j < server.length; j++ ) { var selectedNiche
+                = ( data && data.niche_server_id == server[j].id ) ? "selected"
+                : ""; %>
+                <option value="<%=server[j].id %>" <%=selectedNiche%>
+                  ><%=server[j].name%> <%=server[j].url && `(${server[j].url})`%>
+                </option>
+                <% } %>
+              </select>
+            </div>
+          </div>
+
+          <button class="btn btn-primary" id="submitBtn" type="submit">
+            Save
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

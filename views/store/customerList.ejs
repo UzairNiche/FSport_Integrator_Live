@@ -1,0 +1,125 @@
+<div class="row page-titles">
+    <div class="col-md-12"></div>
+</div>
+<div class="row">
+    <div class="col-sm-12">
+        <form class="form" action="/store/customer-list">
+            <% if(data.id) { %>
+                <input name="id" value="<%=data.id%>" type="hidden" />
+            <% } %>
+            <input class="form-control" name="page" type="hidden" id="page" value="1" />
+            <div class="form-group row">
+                <div class="col-md-4">
+                    <label for="name" class="col-form-label">Shop</label>
+                    <select class="form-control" name="store_id" id="store_id">
+                        <option value="">Select Store</option>
+                        <% for ( var i=0; i < store.length; i++ ) { var selected=( paramsValue &&
+                        paramsValue.store_id==store[i].id ) ? "selected" : "" ; %>
+                        <option value="<%=store[i].id %>" <%=selected %>
+                            ><%=store[i].name%>
+                            <%=store[i].url && `(${store[i].url})`%>
+                        </option>
+                        <% } %>
+                    </select>
+                </div>
+
+                <div class="col-md-4">
+                    <label for="customer_email" class="col-form-label">Customer Email</label>
+
+                    <input class="form-control" name="customer_email" type="text" id="customer_email" value="<%=paramsValue.customer_email%>" />
+                </div>
+                <div class="col-md-4">
+                    <label for="name" class="col-form-label">Name</label>
+
+                    <input class="form-control" name="name" type="text" id="name" value="<%=paramsValue.name%>" />
+                </div>
+                <div class="col-md-4">
+                    <label for="company_number_code" class="col-form-label">Code</label>
+
+                    <input class="form-control" name="company_number_code" type="text" id="company_number_code" value="<%=paramsValue.company_number_code%>" />
+                </div>
+            </div>
+
+            <div class="form-group row">
+                <div class="col-md-4">
+                    <label for="from" class="col-form-label">From</label>
+                    <input class="form-control" name="from" type="text" id="datepickerfrom" value="<%=paramsValue.from%>" />
+                </div>
+
+                <div class="col-md-4">
+                    <label for="to" class="col-form-label">To</label>
+                    <input class="form-control" name="to" type="text" id="datepickerto" value="<%=paramsValue.to%>" />
+                </div>
+            </div>
+            <div class="form-group row">
+                <div class="col-md-6">
+                    <button class="btn btn-primary" id="submitBtn" type="submit">
+                        Submit
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-body">
+                <h4 class="card-title">Customer List</h4>
+                <div class="table-responsive">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th scope="col">Store Name</th>
+                                <th scope="col">Name</th>
+                                <th scope="col">Email</th>
+                                <th scope="col">Code</th>
+                                <th scope="col">Created On</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% if (data.length> 0 ) { %>
+                                <% data.forEach(item=> { %>
+
+                                    <tr>
+                                        <td>
+                                            <%=item.store.name%>
+                                        </td>
+                                        <td>
+                                            <%=item.name%>
+                                        </td>
+                                        <td>
+                                            <%=item.customer_email%>
+                                        </td>
+                                        <td>
+                                            <%=item.company_number_code%>
+                                        </td>
+                                        <td>
+                                            <%=dateView(item.createdAt)%>
+                                        </td>
+                                    </tr>
+                                    <% })} else { %>
+                                        <tr>
+                                            <td colspan="5">No Record Found</td>
+                                        </tr>
+                                    <% } %>
+                        </tbody>
+                    </table>
+                    <%- include('../element/pagination', {current: page_id || 1, pages: totalPages}); %>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    $(function() {
+        $("#datepickerfrom").datepicker();
+        $("#datepickerto").datepicker();
+    });
+</script>
+<style>
+    .active-button {
+        background: #1e88e5;
+        color: #fff;
+    }
+</style>

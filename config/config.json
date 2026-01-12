@@ -1,0 +1,18 @@
+﻿{
+  "development": {
+    "username": "root",
+    "password": "Niche@123",
+    "database": "nuorder_live",
+    "host": "localhost",
+    "dialect": "mysql",
+    "logging": 0,
+    "dialectOptions": {
+      "charset": "utf8mb4_bin"
+    }
+  },
+  "server": {
+    "port": "3000",
+    "site_url":"http://futurespnuorderintegrator.nicheweb.com.au:3000/"
+  },
+  "reps": "drichards@futuresport.com.au,info@futuresport.com.au"
+}

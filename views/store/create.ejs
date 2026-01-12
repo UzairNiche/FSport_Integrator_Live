@@ -1,0 +1,171 @@
+<div class="row page-titles">
+    <div class="col-md-12">
+        <a class="btn btn-primary float-right" href="/store"><i class="fas fa-list"></i> Store List</a>
+    </div>
+</div>
+<div class="card">
+    <div class="card-body">
+        <div class="d-md-flex no-block align-items-center">
+            <div>
+                <h4 class="card-title">Create New Store</h4>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-8">
+                <form class="form" action="/store/save" id="formData">
+                    <% if(data.id) { %>
+                        <input name="id" value="<%=data.id%>" type="hidden" />
+                        <% } %>
+                            <div class="form-group row">
+                                <div class="col-md-6">
+                                    <label for="name" class="col-form-label">Name</label>
+                                    <input class="form-control" name="name" type="text" id="name" value="<%=data.name%>" />
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label for="url" class="col-form-label">URL</label>
+                                    <input class="form-control" name="url" type="text" id="url" value="<%=data.url%>" />
+                                </div>
+                            </div>
+
+                            <div class="form-group row">
+                                <div class="col-md-6">
+                                    <label for="consumer_key" class="col-form-label">Consumer Key</label>
+                                    <input class="form-control" name="consumer_key" type="text" id="consumer_key" value="<%=data.consumer_key%>" />
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label for="consumer_secret_key" class="col-form-label">Consumer Secret Key</label>
+                                    <input class="form-control" name="consumer_secret_key" type="text" id="consumer_secret_key" value="<%=data.consumer_secret_key%>" />
+                                </div>
+                            </div>
+
+                            <div class="form-group row">
+                                <div class="col-md-6">
+                                    <label for="token" class="col-form-label">Token</label>
+                                    <input class="form-control" name="token" type="text" id="token" value="<%=data.token%>" />
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label for="token_secret" class="col-form-label">Token Secret</label>
+                                    <input class="form-control" name="token_secret" type="text" id="token_secret" value="<%=data.token_secret%>" />
+                                </div>
+                            </div>
+
+                            <div class="form-group row">
+                                <div class="col-md-6">
+                                    <div class="mb-2">
+                                        <label class="custom-control custom-checkbox">
+                      <input type="checkbox" class="custom-control-input" name="productAutoSync" id="productAutoSync"
+                        data-ref="product" <%=data.productAutoSync===1 && 'checked' %> />
+                      <span class="custom-control-label">Product Auto Syncing</span>
+                    </label>
+                                    </div>
+                                    <div class="input-group" id="productSyncTime">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text">Every</span>
+                                        </div>
+                                        <input type="text" class="form-control" aria-label="Text input with checkbox" name="productSyncTime" value="<%=data.productSyncTime%>" disabled />
+                                        <div class="input-group-append">
+                                            <select class="form-control" name="productSyncUnit" id="productSyncUnit" disabled>
+                        <option value="1" <%=data.productSyncUnit===1 && 'selected' %>>Minutes</option>
+                        <option value="2" <%=data.productSyncUnit===2 && 'selected' %>>Hours</option>
+                      </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <div class="col-md-6">
+                                    <div class="mb-2">
+                                        <label class="custom-control custom-checkbox">
+                      <input type="checkbox" class="custom-control-input" name="orderAutoSync" id="orderAutoSync"
+                        data-ref="order" <%=data.orderAutoSync===1 && 'checked' %> />
+                      <span class="custom-control-label">Order Auto Syncing</span>
+                    </label>
+                                    </div>
+                                    <div class="input-group" id="orderSyncTime">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text">Every</span>
+                                        </div>
+                                        <input type="text" class="form-control" aria-label="Text input with checkbox" name="orderSyncTime" value="<%=data.orderSyncTime%>" disabled />
+                                        <div class="input-group-append">
+                                            <select class="form-control" name="orderSyncUnit" id="orderSyncUnit" disabled>
+                        <option value="1" <%=data.orderSyncUnit===1 && 'selected' %>>Minutes</option>
+                        <option value="2" <%=data.orderSyncUnit===2 && 'selected' %>>Hours</option>
+                      </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!--Customer Auto Syncing-->
+                            <div class="form-group row">
+                                <div class="col-md-6">
+                                    <div class="mb-2">
+                                        <label class="custom-control custom-checkbox">
+                      <input type="checkbox" class="custom-control-input" name="customerAutoSync" id="customerAutoSync"
+                        data-ref="customer" <%=data.customerAutoSync===1 && 'checked' %> />
+                      <span class="custom-control-label">Customer Auto Syncing</span>
+                    </label>
+                                    </div>
+                                    <div class="input-group" id="customerSyncTime">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text">Every</span>
+                                        </div>
+                                        <input type="text" class="form-control" aria-label="Text input with checkbox" name="customerSyncTime" value="<%=data.customerSyncTime%>" disabled />
+                                        <div class="input-group-append">
+                                            <select class="form-control" name="customerSyncUnit" id="customerSyncUnit" disabled>
+                        <option value="1" <%=data.customerSyncUnit===1 && 'selected' %>>Minutes</option>
+                        <option value="2" <%=data.customerSyncUnit===2 && 'selected' %>>Hours</option>
+                      </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!--End Customer Auto Syncing-->
+                            <button class="btn btn-primary" id="submitBtn" type="submit">
+                Save
+              </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    #orderSyncTime,
+    #productSyncTime {
+        display: none;
+    }
+    
+    #orderSyncTime select,
+    #productSyncTime select {
+        border-radius: 0;
+    }
+</style>
+
+<script>
+    $(window).on("load", function() {
+        setSyncInput($("#productAutoSync"));
+        setSyncInput($("#orderAutoSync"));
+        setSyncInput($("#customerAutoSync"));
+    });
+    $('input[type="checkbox"]').on("change", function() {
+        let el = $(this);
+        setSyncInput(el);
+    });
+
+    function setSyncInput(el) {
+        let ref = el.attr("data-ref");
+        let isChecked = el.prop("checked");
+        if (isChecked) {
+            $(`#${ref}SyncTime`).css("display", "flex");
+            $(`#${ref}SyncTime input`).removeAttr("disabled");
+            $(`#${ref}SyncUnit`).removeAttr("disabled");
+        } else {
+            $(`#${ref}SyncTime`).hide();
+            $(`#${ref}SyncTime input`).attr("disabled", true);
+            $(`#${ref}SyncUnit`).attr("disabled", true);
+        }
+    }
+</script>

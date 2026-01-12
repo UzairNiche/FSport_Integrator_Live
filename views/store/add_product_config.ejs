@@ -1,0 +1,108 @@
+<div class="row page-titles">
+  <div class="col-md-12">
+     <a class="btn btn-primary float-right" href="/store/product-config"
+        ><i class="fas fa-list"></i> Product Configuration List</a
+        >
+  </div>
+</div>
+<div class="card">
+  <div class="card-body">
+     <div class="d-md-flex no-block align-items-center">
+        <div>
+           <h4 class="card-title">Product Configuration</h4>
+        </div>
+     </div>
+     <div class="row">
+        <div class="col-sm-12">
+           <form class="form" action="/store/save-product-config" id="formData">
+              <% if(data.id) { %>
+              <input name="id" value="<%=data.id%>" type="hidden" />
+              <% } %>
+              <div class="form-group row">
+                 <div class="col-md-5">
+                  <div class="col-md-12">
+                    <label for="name" class="col-form-label">Shop</label>
+                    <% if(data.id) { %>
+                    <span class="form-control"><%=data.store.name%> <%=data.store.url && `(${data.store.url})`%></span>
+                    <% } else { %>
+                    <select class="form-control" name="storeId" id="storeId">
+                       <option value="">Select Store</option>
+                       <% for ( var i = 0; i < store.length; i++ ) { var selected = (
+                          data && data.storeId == store[i].id ) ? "selected" : ""; %>
+                       <option value="<%=store[i].id %>" <%=selected %>
+                          ><%=store[i].name%> <%=store[i].url && `(${store[i].url})`%>
+                       </option>
+                       <% } %>
+                    </select>
+                    <% } %>
+                  </div>
+                 </div>
+                 <div class="col-md-7">
+                    <div class="row">
+                      <div class="col-md-6">
+                        <div class="form-group">
+                          <label for="url" class="col-form-label">Style Description</label>
+                          <select class="form-control" name="description" id="description">
+                             <option value="1" <%=data.description === 1 && 'selected'%>>Continuous</option>
+                             <option value="2" <%=data.description === 2 && 'selected'%>>Once</option>
+                          </select>
+                        </div>
+                        <div class="form-group">
+                          <label for="url" class="col-form-label">Images</label>
+                          <select class="form-control" name="image" id="image">
+                             <option value="1" <%=data.image === 1 && 'selected'%>>Continuous</option>
+                             <option value="2" <%=data.image === 2 && 'selected'%>>Once</option>
+                             <option value="3" <%=data.image === 3 && 'selected'%>>No Sync</option>
+                          </select>
+                       </div>
+                       <div class="form-group">
+                          <label for="url" class="col-form-label">Style Status</label>
+                          <select class="form-control" name="active" id="active">
+                             <option value="1" <%=data.active === 1 && 'selected'%>>Continuous</option>
+                             <option value="2" <%=data.active === 2 && 'selected'%>>Once</option>
+                          </select>
+                       </div>
+                       <div class="form-group">
+                          <label for="url" class="col-form-label">Color Status</label>
+                          <select class="form-control" name="colorStatus" id="colorStatus">
+                             <option value="1" <%=data.colorStatus === 1 && 'selected'%>>Delete</option>
+                             <option value="2" <%=data.colorStatus === 2 && 'selected'%>>Disable</option>
+                          </select>
+                       </div>
+                      </div>
+                      <div class="col-md-6">
+                        <div class="form-group">
+                          <label for="url" class="col-form-label">Stock</label>
+                          <select class="form-control" name="stock" id="stock">
+                            <option value="1" <%=data.stock === 1 && 'selected'%>>Continuous</option>
+                            <option value="2" <%=data.stock === 2 && 'selected'%>>Once</option>
+                          </select>
+                        </div>
+
+                        <div class="form-group">
+                          <label for="url" class="col-form-label">Wholesale Price</label>
+                          <select class="form-control" name="wholesalePrice" id="wholesalePrice">
+                            <option value="1" <%=data.wholesalePrice === 1 && 'selected'%>>Including GST</option>
+                            <option value="2" <%=data.wholesalePrice === 2 && 'selected'%>>excluding GST</option>
+                          </select>
+                        </div>
+
+                        <div class="form-group">
+                          <label for="url" class="col-form-label">Retail Price</label>
+                          <select class="form-control" name="retailPrice" id="retailPrice">
+                            <option value="1" <%=data.retailPrice === 1 && 'selected'%>>Including GST</option>
+                            <option value="2" <%=data.retailPrice === 2 && 'selected'%>>excluding GST</option>
+                          </select>
+                        </div>
+                      </div>
+                    </div>
+                 </div>
+              </div>
+              <button class="btn btn-primary" id="submitBtn" type="submit">
+              Save
+              </button>
+           </form>
+        </div>
+     </div>
+  </div>
+</div>

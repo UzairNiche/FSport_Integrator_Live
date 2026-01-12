@@ -1,0 +1,89 @@
+<div class="row page-titles">
+    <div class="col-md-12">
+        <a class="btn btn-primary float-right" href="/store/new-product-size">
+            <i class="fas fa-plus"></i> Add New Product Size</a>
+    </div>
+</div>
+<!--filter-->
+<div class="row">
+    <div class="col-sm-12">
+        <form class="form" action="/store/product-size">
+            <% if(data.id) { %>
+                <input name="id" value="<%=data.id%>" type="hidden" />
+                <% } %>
+                    <input class="form-control" name="page" type="hidden" id="page" value="1" />
+                    <div class="form-group row">
+
+                        <div class="col-md-4 ">
+                            <label for="productName" class="col-form-label">Size</label>
+                            <input class="form-control" name="size" type="text" id="size" value="<%=paramsValue.size%>" />
+                        </div>
+
+                    </div>
+                    <div class="form-group row">
+                        <div class="col-md-6">
+                            <button class="btn btn-primary" id="submitBtn" type="submit">
+                                Submit
+                            </button>
+                        </div>
+                    </div>
+        </form>
+    </div>
+</div>
+<!--End filter-->
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-body">
+                <h4 class="card-title">Product Size</h4>
+                <div class="table-responsive">
+                    <table id="productSize" class="table table-bordered" data-show-header="true" data-pagination="true" data-id-field="size" data-page-list="[5, 10, 25, 50, 100, ALL]" data-page-size="5">
+                        <thead>
+                            <tr>
+                                <th scope="col">Size</th>
+                                <th scope="col">Sort Order</th>
+                                <th scope="col">createdAt</th>
+                                <th scope="col">Last Updated on</th>
+                                <th scope="col">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% data.forEach(item=> { %>
+
+                                <tr>
+                                    <td>
+                                        <%=item.size%>
+
+                                    </td>
+                                    <td>
+                                        <%=item.sortOrder%>
+                                    </td>
+                                    <td>
+                                        <%=dateView(item.createdAt)%>
+                                    </td>
+
+                                    <td>
+                                        <%=dateView(item.updatedAt)%>
+                                    </td>
+                                    <td>
+
+                                        <a class="btn btn-primary" href="/store/product-size-edit/<%=item.id%>">
+                                            Edit
+                                        </a>
+                                    </td>
+                                </tr>
+                                <% }); %>
+                        </tbody>
+                    </table>
+                    <%- include('../element/pagination', {current: page_id || 1, pages: totalPages}); %>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<style>
+    .active-button {
+        background: #1e88e5;
+        color: #fff;
+    }
+</style>

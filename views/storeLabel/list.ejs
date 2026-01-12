@@ -1,0 +1,98 @@
+<div class="row page-titles">
+    <div class="col-md-12">
+        <a class="btn btn-primary float-right" href="/store/add-label">
+            <i class="fas fa-plus"></i> Add Label</a>
+    </div>
+</div>
+<div class="row">
+    <div class="col-sm-12">
+        <form class="form" action="/store/label-list">
+            <% if(data.id) { %>
+                <input name="id" value="<%=data.id%>" type="hidden" />
+                <% } %>
+                    <input class="form-control" name="page" type="hidden" id="page" value="1" />
+                    <div class="form-group row">
+                        <div class="col-md-4">
+                            <label for="name" class="col-form-label">Name</label>
+
+                            <input class="form-control" name="name" type="text" id="name" value="<%=paramsValue.name%>" />
+                        </div>
+                        <div class="col-md-3">
+                            <label for="status" class="col-form-label">Status</label>
+                            <select class="form-control" name="status" id="status">
+                                <option value="">Select Status</option>
+                                <option value="1" <% if(paramsValue.status == '1') { %>selected<% } %>>Active</option>
+                                <option value="0" <% if(paramsValue.status == '0') { %>selected<% } %>>Inactive</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <div class="col-md-6">
+                            <button class="btn btn-primary" id="submitBtn" type="submit">
+                                Submit
+                            </button>
+                        </div>
+                    </div>
+        </form>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-body">
+                <h4 class="card-title">Label List</h4>
+                <div class="table-responsive">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th scope="col">Store Name</th>
+                                <th scope="col">Label</th>
+                                <th scope="col">Status</th>
+                                <th scope="col">Created On</th>
+
+                                <th scope="col">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% if (data.length> 0 ) { %>
+                                <% data.forEach(item=> { %>
+                                    <tr>
+                                        <td>
+                                            <%=item.store.name%>
+                                                <%=item.store.url && `(${item.store.url})`%>
+                                        </td>
+                                        <td>
+                                            <%=item.label%>
+                                        </td>
+                                        <td>
+                                            <%=(item.status==1 ? 'Active' : 'Inactive' )%>
+                                        </td>
+                                        <td>
+                                            <%=dateView(item.createdAt)%>
+                                        </td>
+
+                                        <td>
+                                            <a class="btn btn-primary" href="/store/edit-label/<%=item.id%>">
+                        Edit
+                      </a>
+                                        </td>
+                                    </tr>
+                                    <% })} else { %>
+                                        <tr>
+                                            <td colspan="5">No Record Found</td>
+                                        </tr>
+                                        <% } %>
+                        </tbody>
+                    </table>
+                    <%- include('../element/pagination', {current: page_id || 1, pages: totalPages}); %>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<style>
+    .active-button {
+        background: #1e88e5;
+        color: #fff;
+    }
+</style>

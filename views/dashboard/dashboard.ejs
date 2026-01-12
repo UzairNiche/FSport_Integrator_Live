@@ -1,0 +1,177 @@
+<%- contentFor('body') %>
+    <!--<div class="row page-titles">
+   <div class="col-md-5 col-12 align-self-center">
+      <h3 class="text-themecolor mb-0">Dashboard</h3>
+   </div>
+</div>-->
+    <div class="row page-titles">
+        <div class="col-md-8"></div>
+        <div class="col-md-4">
+            <select class="custom-select mr-sm-2" id="inlineFormCustomSelect" onchange="changeStore(this.value)">
+        <% stores.forEach(item=> { %>
+          <option value="<%=item.id%>" <%=(store && item.id===store.id) && 'selected' %>>
+            <%=item.name%>
+              <%=item.url && `(${item.url})`%>
+          </option>
+          <% }) %>
+      </select>
+        </div>
+    </div>
+    <% if(store) { %>
+        <div class="row">
+            <!-- Column -->
+            <!--<div class="col-lg-4 col-md-6">
+    <div class="card">
+      <div class="card-body">
+        <div class="d-flex flex-row">
+          <div
+            class="round round-lg text-white d-inline-block text-center rounded-circle bg-info"
+          >
+            <i class="mdi mdi-view-grid"></i>
+          </div>
+          <div class="ml-2 align-self-center">
+            <h3 class="mb-0 font-weight-light">0</h3>
+            <h5 class="text-muted mb-0">Category</h5>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>-->
+            <!-- Column -->
+            <!-- Column -->
+            <div class="col-lg-6 col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="d-flex flex-row">
+                            <div class="round round-lg text-white d-inline-block text-center rounded-circle bg-warning">
+                                <i class="ti-briefcase"></i>
+                            </div>
+                            <div class="ml-2 align-self-center">
+                                <h3 class="mb-0 font-weight-light">
+                                    <%=store.storeProducts && `${store.storeProducts.length}`%>
+                                </h3>
+                                <h5 class="text-muted mb-0">Products</h5>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Column -->
+            <!-- Column -->
+            <div class="col-lg-6 col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="d-flex flex-row">
+                            <div class="round round-lg text-white d-inline-block text-center rounded-circle bg-primary">
+                                <i class="ti-shopping-cart"></i>
+                            </div>
+                            <div class="ml-2 align-self-center">
+                                <h3 class="mb-0 font-weight-light">
+                                    <%=store.orders && `${store.orders.length}`%>
+                                </h3>
+                                <h5 class="text-muted mb-0">Orders</h5>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Column -->
+        </div>
+
+        <div class="row">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-body">
+                        <h4 class="card-title">Store Details</h4>
+                        <div class="table-responsive">
+                            <table class="table table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Store Name</th>
+                                        <th scope="col">Last Product Update</th>
+                                        <th scope="col">Last Order Update</th>
+                                        <th scope="col">Last Customer Update</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <%=store.name%>
+                                                <%=store.url && `(${store.url})`%>
+                                        </td>
+                                        <td>
+                                            <%=dateView(store.lastProductUpdate)%>
+                                        </td>
+                                        <td>
+                                            <%=dateView(store.lastOrderUpdate)%>
+                                        </td>
+                                        <td>
+                                            <%=dateView(store.lastCustomerUpdate)%>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h4 class="card-title">Service Details</h4>
+                        <div class="table-responsive">
+                            <table class="table table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Service</th>
+                                        <th scope="col">Status</th>
+                                        <th scope="col"></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Product</td>
+                                        <td>
+                                            <%=store.productAutoSync===1? 'Started' :'Stopped'%>
+                                        </td>
+                                        <td><a href="/store/edit/<%=store.id%>" class="btn btn-primary">Manage</a></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Order</td>
+                                        <td>
+                                            <%=store.orderAutoSync===1? 'Started' :'Stopped'%>
+                                        </td>
+                                        <td><a href="/store/edit/<%=store.id%>" class="btn btn-primary">Manage</a></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Customer</td>
+                                        <td>
+                                            <%=store.customerAutoSync===1? 'Started' :'Stopped'%>
+                                        </td>
+                                        <td><a href="/store/edit/<%=store.id%>" class="btn btn-primary">Manage</a></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <script>
+            function changeStore(id) {
+                window.location.replace(
+                    window.location.protocol +
+                    "//" +
+                    window.location.host +
+                    '?store=' + id
+                );
+            }
+        </script>
+        <% } else { %>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="card">Please add a store.</div>
+                </div>
+            </div>
+            <% } %>

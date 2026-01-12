@@ -1,0 +1,50 @@
+<div class="row page-titles">
+  <div class="col-md-12">
+    <a class="btn btn-primary float-right" href="/niche/add">
+      <i class="fas fa-plus"></i> Add New Server</a
+    >
+  </div>
+</div>
+<div class="row">
+  <div class="col-md-12">
+    <div class="card">
+      <div class="card-body">
+        <h4 class="card-title">Servers</h4>
+        <div class="table-responsive">
+          <table class="table table-bordered">
+            <thead>
+              <tr>
+                <th scope="col">Name</th>
+                <th scope="col">Url</th>
+                <th scope="col">User Name</th>
+                <th scope="col">Variant</th>
+                <th scope="col">Created On</th>
+
+                <th scope="col">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% if (data.length > 0 ) { %> <% data.forEach(item => { %>
+              <tr>
+                <td><%=item.name%></td>
+                <td><%=item.url && `${item.url}`%></td>
+                <td><%=item.username%></td>
+                <td><%=item.variant%></td>
+                <td><%=dateView(item.createdAt)%></td>
+
+                <td>
+                  <a class="btn btn-primary" href="/niche/edit/<%=item.id%>">
+                    Edit
+                  </a>
+                </td>
+              </tr>
+              <% }); } else { %>
+              <p>No Record Found</p>
+              <% } %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

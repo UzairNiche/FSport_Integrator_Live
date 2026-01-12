@@ -1,0 +1,78 @@
+<div class="row page-titles">
+    <!--    <div class="col-md-12">
+        <a class="btn btn-primary float-right" href="/store/product-size"><i class="fas fa-list"></i> Store List</a>
+    </div>-->
+</div>
+<div class="card">
+    <div class="card-body">
+        <div class="d-md-flex no-block align-items-center">
+            <div>
+                <h4 class="card-title">
+                    <%= title%>
+                </h4>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-8">
+                <form class="form" action="/store/product-size-save" id="formData">
+                    <% if(data.id) { %>
+                        <input name="id" value="<%=data.id%>" type="hidden" />
+                        <% } %>
+                            <div class="form-group row">
+                                <div class="col-md-12">
+                                    <label for="size" class="col-form-label">Name</label>
+                                    <input class="form-control" name="size" type="text" id="size" value="<%=data.size%>" />
+                                </div>
+
+                                <div class="col-md-12">
+                                    <label for="url" class="col-form-label">Sort Order</label>
+                                    <input class="form-control" name="sortOrder" type="number" id="sortOrder" value="<%=data.sortOrder%>" />
+                                </div>
+                            </div>
+
+
+                            <button class="btn btn-primary" id="submitBtn" type="submit">
+                                Save
+                            </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    #orderSyncTime,
+    #productSyncTime {
+        display: none;
+    }
+    
+    #orderSyncTime select,
+    #productSyncTime select {
+        border-radius: 0;
+    }
+</style>
+
+<script>
+    $(window).on("load", function() {
+        setSyncInput($("#productAutoSync"));
+        setSyncInput($("#orderAutoSync"));
+    });
+    $('input[type="checkbox"]').on("change", function() {
+        let el = $(this);
+        setSyncInput(el);
+    });
+
+    function setSyncInput(el) {
+        let ref = el.attr("data-ref");
+        let isChecked = el.prop("checked");
+        if (isChecked) {
+            $(`#${ref}SyncTime`).css("display", "flex");
+            $(`#${ref}SyncTime input`).removeAttr("disabled");
+            $(`#${ref}SyncUnit`).removeAttr("disabled");
+        } else {
+            $(`#${ref}SyncTime`).hide();
+            $(`#${ref}SyncTime input`).attr("disabled", true);
+            $(`#${ref}SyncUnit`).attr("disabled", true);
+        }
+    }
+</script>

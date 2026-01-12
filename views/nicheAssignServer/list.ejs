@@ -1,0 +1,63 @@
+<div class="row page-titles">
+  <div class="col-md-12">
+    <a class="btn btn-primary float-right" href="/niche/assign-server">
+      <i class="fas fa-plus"></i> Add Assign Server</a
+    >
+  </div>
+</div>
+<div class="row">
+  <div class="col-md-12">
+    <div class="card">
+      <div class="card-body">
+        <h4 class="card-title">Assign Server List</h4>
+        <div class="table-responsive">
+          <table class="table table-bordered">
+            <thead>
+              <tr>
+                <th scope="col">Store Name</th>
+                <th scope="col">Server Name</th>
+                <th scope="col">Created On</th>
+
+                <th scope="col">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% if (data.length > 0 ) { %> <% data.forEach(item => { %>
+              <tr>
+                <td>
+                  <%=item.store.name%> <%=item.store.url &&
+                  `(${item.store.url})`%>
+                </td>
+                <td>
+                  <%=item.server.name%> <%=item.server.url &&
+                  `(${item.server.url})`%>
+                </td>
+                <td><%=dateView(item.createdAt)%></td>
+
+                <td>
+                  <a
+                    class="btn btn-primary"
+                    href="/niche/assign-server-edit/<%=item.id%>"
+                  >
+                    Edit
+                  </a>
+                  <a
+                    class="btn btn-danger"
+                    href="/niche/assign-server-delete/<%=item.id%>"
+                  >
+                    Delete
+                  </a>
+                </td>
+              </tr>
+              <% })} else { %>
+              <tr>
+                <td colspan="5">No Record Found</td>
+              </tr>
+              <% } %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

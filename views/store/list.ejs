@@ -1,0 +1,82 @@
+<div class="row page-titles">
+    <div class="col-md-8">
+        <% if(message && message !='') { %>
+            <span class="alert alert-warning"><%=message %></span>
+        <% } %>
+    </div>
+    <div class="col-md-4">
+        <a class="btn btn-primary float-right" href="/store/add">
+            <i class="fas fa-plus"></i> Add New Store</a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+       
+        <div class="card">
+            <div class="card-body">
+                <h4 class="card-title">Stores</h4>
+                <div class="table-responsive">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th scope="col">Store Name</th>
+                                <th scope="col">Created On</th>
+                                <th scope="col">Last Product Update</th>
+                                <th scope="col">Last Order Update</th>
+                                <th scope="col">Last Customer Update</th>
+                                <th scope="col">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% data.forEach(item=> { %>
+                                <tr>
+                                    <td>
+                                        <%=item.name%>
+                                            <%=item.url && `(${item.url})`%>
+                                    </td>
+                                    <td>
+                                        <%=dateView(item.createdAt)%>
+                                    </td>
+                                    <td>
+                                        <%=dateView(item.lastProductUpdate)%>
+                                    </td>
+                                    <td>
+                                        <%=dateView(item.lastOrderUpdate)%>
+                                    </td>
+                                    <td>
+                                        <%=dateView(item.lastCustomerUpdate)%>
+                                    </td>
+                                    <td>
+                                        <% if(item.token) { %>
+                                            <a class="btn btn-primary" href="/store/sync-product/<%=item.id%>">
+                                                Sync Product
+                                            </a>
+                                            <a class="btn btn-primary" href="/store/sync-order/<%=item.id%>">
+                                                Sync Order
+                                            </a>
+                                            <a class="btn btn-primary" href="/store/sync-customer/<%=item.id%>">
+                                                Sync Customer
+                                            </a>
+                                        <% } %>
+
+                                        <a class="btn btn-primary" href="/store/edit/<%=item.id%>">
+                                        Edit
+                                        </a>
+                                    </td>
+                                </tr>
+                                <% }); %>
+                        </tbody>
+                    </table>
+                    <%- include('../element/pagination', {current: page_id || 1, pages: totalPages}); %>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<style>
+    .active-button {
+        background: #1e88e5;
+        color: #fff;
+    }
+</style>

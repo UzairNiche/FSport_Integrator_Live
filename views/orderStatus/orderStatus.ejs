@@ -1,0 +1,65 @@
+<div class="row page-titles">
+    <div class="col-md-12">
+        <a class="btn btn-primary float-right" href="/store/add-new-order-status">
+            <i class="fas fa-plus"></i> Add New Order</a>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-body">
+                <h4 class="card-title">Stores</h4>
+                <div class="table-responsive">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th scope="col">Title</th>
+                                <th scope="col">Status</th>
+                                <th scope="col">createdAt</th>
+                                <th scope="col">Last Updated on</th>
+                                <th scope="col">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% data.forEach(item=> { %>
+                                <tr>
+                                    <td>
+                                        <%=item.title%>
+                                    </td>
+                                    <td>
+                                        <div class="checkbox">
+                                            <label>
+                                                <%=item.status ? 'Active' : 'InActive' %>
+                                            </label>
+                                        </div>
+
+                                    </td>
+                                    <td>
+                                        <%=dateView(item.createdAt)%>
+                                    </td>
+
+                                    <td>
+                                        <%=dateView(item.updatedAt)%>
+                                    </td>
+                                    <td>
+
+                                        <a class="btn btn-primary" href="/store/order-status-edit/<%=item.id%>">
+                                            Edit
+                                        </a>
+                                    </td>
+                                </tr>
+                                <% }); %>
+                        </tbody>
+                    </table>
+                    <%- include('../element/pagination', {current: page_id || 1, pages: totalPages}); %>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<style>
+    .active-button {
+        background: #1e88e5;
+        color: #fff;
+    }
+</style>

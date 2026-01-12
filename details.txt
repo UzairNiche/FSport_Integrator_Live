@@ -1,0 +1,16 @@
+Nuorder account:-
+URL:- https://app.sandbox1.nuorder.com/
+UserName: balakrishna.kishore@nichefashion.com.au
+Pass: Niche@123
+
+//--------------------
+Consumer Key: RxdC7tpn8dWHy5uzWUjFuThK
+Consumer Secret: RbHF2bqhJrHF4UV7rHnzxBtrPhm2PaWDDDVCJY7e7kB75u8883KuvagzXGe5g86W
+Token: hVtAuQzNPC3tubsM83NzEcvq
+Token Secret: JJmYgW29PkKeUeMbFK22XgKBZmNQCzWUvJGsRfrgppkWCYfdZeaCzQ8CWdKfSMrW
+
+
+Niche Server:-
+192.168.4.70 api_joorapi.com
+http://api_joorapi.com/feed.asmx
+http://api_nicheapi_localold.com/feed.asmx

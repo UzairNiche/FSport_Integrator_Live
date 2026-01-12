@@ -1,0 +1,334 @@
+const nuOrder = require("./nuOrder");
+const niche = require("./niche");
+const api = new nuOrder();
+const models = require("../models");
+const config = require("../config/config.json");
+
+exports.storeCustomers = async (storeId) => {
+    await api.init(storeId);
+
+    var storeValue = await models.store.findOne({
+        include: [{
+            model: models.assignserver,
+            include: [{ model: models.server }],
+        },],
+        where: { id: storeId },
+    });
+
+    if (storeValue.assignservers.length > 0) {
+        var results = await niche.getNicheCustomer(
+            storeValue.assignservers[0].server.url
+        );
+
+        for (let i = 0; i < results.length; i++) {
+            const customer = results[i];
+
+            // if(customer.company_number_code == 2214) {
+            //     break;
+            // }
+
+            if (customer.company_number_code) {
+                let dataCompany = {
+                    name: customer.company_number_name,
+                    code: customer.company_number_code,
+                    currency_code: customer.price_type_currency_code,
+                    surcharge_label: "GST",
+                    addresses: [{
+                        display_name: "",
+                        line_1: customer.billing_addresses,
+                        city: customer.billing_city,
+                        state: customer.location_state,
+                        zip: customer.billing_postal_code,
+                        country: customer.billing_country,
+                        billing_code: customer.billing_code,
+                        type: "billing",
+                    },
+                    {
+                        line_1: customer.shipping_addresses,
+                        city: customer.shipping_city,
+                        state: customer.shipping_state,
+                        zip: customer.shipping_postal_code,
+                        country: customer.shipping_country,
+                        shipping_code: customer.shipping_code,
+                        type: "shipping",
+                    },
+                    ],
+                };
+
+                let dataBuyer = {
+                    name: customer.customer_name,
+                    email: customer.customer_email,
+                    title: customer.contact_name,
+                    phone_office: customer.customer_phone,
+                    phone_cell: customer.customer_phone,
+                    reps: [config.reps],
+                };
+
+                const isCompany = await models.storeCustomer.findOne({
+                    where: {
+                        company_number_code: dataCompany.code,
+                    },
+                });
+
+                if (isCompany) {
+                    const isCustomer = await models.storeCustomer.findOne({
+                        where: {
+                            customer_email: dataBuyer.email,
+                        },
+                    });
+
+                    if (isCompany.customer_email) {
+                        try {
+                            await updateCompanyNuOrder(
+                                isCompany.nuOrderCompanyId,
+                                dataCompany
+                            );
+
+                            let buyer = await updateBuyerNuOrder(
+                                isCompany.nuOrderCompanyId,
+                                dataBuyer,
+                                isCompany.customer_email
+                            );
+
+                            isCustomer.customer_email = dataBuyer.email;
+                            await isCustomer.save();
+
+                            await models.log.create({
+                                storecustomerId: isCustomer.id,
+                                storeId: storeValue.id,
+                                status: "success",
+                                type: isCustomer ? "update" : "create",
+                                logFor: "customer",
+                                data: JSON.stringify({
+                                    dataCompany,
+                                    dataBuyer,
+                                }),
+                            });
+                        } catch (error) {
+                            await models.log.create({
+                                storeId: storeValue.id,
+                                status: "failed",
+                                type: "create",
+                                logFor: "customer",
+                                data: JSON.stringify({
+                                    error,
+                                }),
+                            });
+                        }
+                    } else {
+                        try {
+                            let buyer = await createBuyerNuOrder(
+                                isCompany.nuOrderCompanyId,
+                                dataBuyer
+                            );
+
+                            let res = await models.storeCustomer.create({
+                                customer_email: dataBuyer.email,
+                                storeId: storeValue.id,
+                                nuOrderBuyerId: buyer.data._id,
+                                nuOrderCompanyId: isCompany.nuOrderCompanyId,
+                                company_number_code: isCompany.company_number_code,
+                                name: dataBuyer.name,
+                            });
+
+                            await models.log.create({
+                                storecustomerId: res.id,
+                                storeId: storeValue.id,
+                                status: "success",
+                                type: "create",
+                                logFor: "customer",
+                                data: JSON.stringify({
+                                    dataCompany,
+                                    dataBuyer,
+                                }),
+                            });
+                        } catch (error) {
+                            console.log(error);
+                            await models.log.create({
+                                storeId: storeValue.id,
+                                status: "failed",
+                                type: "create",
+                                logFor: "customer",
+                                data: JSON.stringify({
+                                    dataCompany,
+                                    dataBuyer,
+                                    error: error.response && error.response.data ?
+                                        error.response.data : error,
+                                }),
+                            });
+                        }
+                    }
+
+                    // if (isCustomer) {
+                    //     try {
+                    //         await updateCompanyNuOrder(
+                    //             isCompany.nuOrderCompanyId,
+                    //             dataCompany
+                    //         );
+
+                    //         let buyer = await updateBuyerNuOrder(
+                    //             isCompany.nuOrderCompanyId,
+                    //             dataBuyer
+                    //         );
+
+                    //         isCustomer.customer_email = buyer.email;
+                    //         await isCustomer.save();
+
+                    //         await models.log.create({
+                    //             storecustomerId: isCustomer.id,
+                    //             storeId: storeValue.id,
+                    //             status: "success",
+                    //             type: isCustomer ? "update" : "create",
+                    //             logFor: "customer",
+                    //             data: JSON.stringify({
+                    //                 dataCompany,
+                    //                 dataBuyer,
+                    //             }),
+                    //         });
+                    //     } catch (error) {
+                    //         await models.log.create({
+                    //             storeId: storeValue.id,
+                    //             status: "failed",
+                    //             type: "create",
+                    //             logFor: "customer",
+                    //             data: JSON.stringify({
+                    //                 data,
+                    //                 error,
+                    //             }),
+                    //         });
+                    //     }
+                    // } else {
+                    //     try {
+                    //         let buyer = await createBuyerNuOrder(
+                    //             isCompany.nuOrderCompanyId,
+                    //             dataBuyer
+                    //         );
+
+                    //         let res = await models.storeCustomer.create({
+                    //             customer_email: dataBuyer.email,
+                    //             storeId: storeValue.id,
+                    //             nuOrderBuyerId: buyer.data._id,
+                    //             nuOrderCompanyId: isCompany.nuOrderCompanyId,
+                    //             company_number_code: isCompany.company_number_code,
+                    //             name: dataBuyer.name,
+                    //         });
+
+                    //         await models.log.create({
+                    //             storecustomerId: res.id,
+                    //             storeId: storeValue.id,
+                    //             status: "success",
+                    //             type: "create",
+                    //             logFor: "customer",
+                    //             data: JSON.stringify({
+                    //                 dataCompany,
+                    //                 dataBuyer,
+                    //             }),
+                    //         });
+                    //     } catch (error) {
+                    //         console.log(error);
+                    //         await models.log.create({
+                    //             storeId: storeValue.id,
+                    //             status: "failed",
+                    //             type: "create",
+                    //             logFor: "customer",
+                    //             data: JSON.stringify({
+                    //                 dataCompany,
+                    //                 dataBuyer,
+                    //                 error: error.response && error.response.data ?
+                    //                     error.response.data : error,
+                    //             }),
+                    //         });
+                    //     }
+                    // }
+                } else {
+                    try {
+                        let nuOrderdata = await createCompanyNuOrder(dataCompany);
+
+                        if (nuOrderdata && nuOrderdata.data) {
+                            let res = await models.storeCustomer.create({
+                                customer_email: dataBuyer.email,
+                                storeId: storeValue.id,
+                                nuOrderCompanyId: nuOrderdata.data._id,
+                                company_number_code: nuOrderdata.data.code,
+                                name: dataBuyer.name,
+                            });
+
+                            let buyer = await createBuyerNuOrder(
+                                nuOrderdata.data._id,
+                                dataBuyer
+                            );
+
+                            if (buyer && buyer.data) {
+                                res.nuOrderBuyerId = buyer.data._id;
+
+                                await res.save();
+
+                                await models.log.create({
+                                    storecustomerId: res.id,
+                                    storeId: storeValue.id,
+                                    status: "success",
+                                    type: "create",
+                                    logFor: "customer",
+                                    data: JSON.stringify({
+                                        dataCompany,
+                                        dataBuyer,
+                                    }),
+                                });
+                            }
+                        }
+                    } catch (error) {
+                        await models.log.create({
+                            storeId: storeValue.id,
+                            status: "failed",
+                            type: "create",
+                            logFor: "customer",
+                            data: JSON.stringify({
+                                dataCompany,
+                                dataBuyer,
+                                error: error.response && error.response.data ?
+                                    error.response.data : error,
+                            }),
+                        });
+                    }
+                }
+            }
+        }
+
+        storeValue.lastCustomerUpdate = new Date();
+        await storeValue.save();
+    }
+
+    return true;
+};
+
+async function createCompanyNuOrder(data) {
+    return api.request({
+        url: "/api/company/new",
+        method: "put",
+        data,
+    });
+}
+
+const updateCompanyNuOrder = async (companyId, data) => {
+    return api.request({
+        url: "/api/company/" + companyId,
+        method: "post",
+        data,
+    });
+};
+
+const createBuyerNuOrder = async (companyId, data) => {
+    return api.request({
+        url: `/api/company/${companyId}/add/buyer`,
+        method: "put",
+        data,
+    });
+};
+
+const updateBuyerNuOrder = async (companyId, data, email) => {
+    return api.request({
+        url: `/api/company/${companyId}/update/buyer/${email}`,
+        method: "post",
+        data,
+    });
+};

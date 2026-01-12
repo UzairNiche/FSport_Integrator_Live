@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="en">
+<head>
+  <% include ../element/head.ejs %>
+  <% include ../element/css.ejs %>
+</head>
+<body>
+  <div class="preloader">
+    <div class="lds-ripple">
+      <div class="lds-pos"></div>
+      <div class="lds-pos"></div>
+    </div>
+  </div>
+  <div id="main-wrapper">
+    <% include ../element/header.ejs %>
+    <div class="page-wrapper">
+      <div class="container-fluid">
+        <%-body %>
+      </div>
+      <footer class="footer">
+        <% include ../element/footer.ejs %>
+      </footer>
+    </div>
+  </div>
+<% include ../element/js.ejs %>
+<%-script %>
+</body>
+</html>

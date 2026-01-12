@@ -1,0 +1,84 @@
+<div class="row page-titles">
+    <!--    <div class="col-md-12">
+        <a class="btn btn-primary float-right" href="/store/product-size"><i class="fas fa-list"></i> Store List</a>
+    </div>-->
+</div>
+<div class="card">
+    <div class="card-body">
+        <div class="d-md-flex no-block align-items-center">
+            <div>
+                <h4 class="card-title">
+                    <%= title%>
+                </h4>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-8">
+                <form class="form" action="/store/order-status-save" id="formData">
+                    <% if(data.id) { %>
+                        <input name="id" value="<%=data.id%>" type="hidden" />
+                        <% } %>
+                            <div class="form-group row">
+                                <div class="col-md-12">
+                                    <label for="name" class="col-form-label">Title</label>
+                                    <input class="form-control" name="title" type="text" id="title" value="<%=data.title%>" />
+                                </div>
+
+                                <div class="col-md-12">
+                                    <label for="name" class="col-form-label">Status</label>
+                                    <select class="form-control" name="status">
+                                        <option value="0">In Active
+                                        </option>
+                                        <option value="1" <%=data.status==1? 'selected' :'' %>>Active</option>
+                                    </select>
+
+
+                                </div>
+                            </div>
+
+
+                            <button class="btn btn-primary" id="submitBtn" type="submit">
+                                Save
+                            </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    #orderSyncTime,
+    #productSyncTime {
+        display: none;
+    }
+    
+    #orderSyncTime select,
+    #productSyncTime select {
+        border-radius: 0;
+    }
+</style>
+
+<script>
+    $(window).on("load", function() {
+        setSyncInput($("#productAutoSync"));
+        setSyncInput($("#orderAutoSync"));
+    });
+    $('input[type="checkbox"]').on("change", function() {
+        let el = $(this);
+        setSyncInput(el);
+    });
+
+    function setSyncInput(el) {
+        let ref = el.attr("data-ref");
+        let isChecked = el.prop("checked");
+        if (isChecked) {
+            $(`#${ref}SyncTime`).css("display", "flex");
+            $(`#${ref}SyncTime input`).removeAttr("disabled");
+            $(`#${ref}SyncUnit`).removeAttr("disabled");
+        } else {
+            $(`#${ref}SyncTime`).hide();
+            $(`#${ref}SyncTime input`).attr("disabled", true);
+            $(`#${ref}SyncUnit`).attr("disabled", true);
+        }
+    }
+</script>

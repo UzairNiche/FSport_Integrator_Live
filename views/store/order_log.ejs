@@ -1,0 +1,172 @@
+<div class="row page-titles">
+    <div class="col-md-12">
+
+    </div>
+</div>
+<div class="row">
+    <div class="col-sm-12">
+        <form class="form" action="/store/order-logs">
+            <% if(data.id) { %>
+                <input name="id" value="<%=data.id%>" type="hidden" />
+            <% } %>
+            <div class="form-group row">
+                <div class="col-md-3">
+                    <label for="name" class="col-form-label">Shop</label>
+                    <select class="form-control" name="store_id" id="store_id">
+                        <option value="">Select Store</option>
+                        <% for ( var i=0; i < store.length; i++ ) { var selected=( paramsValue &&
+                        paramsValue.store_id==store[i].id ) ? "selected" : "" ; %>
+                        <option value="<%=store[i].id %>" <%=selected %>
+                            ><%=store[i].name%>
+                            <%=store[i].url && `(${store[i].url})`%>
+                        </option>
+                        <% } %>
+                    </select>
+                </div>
+
+
+                <div class="col-md-3">
+                    <label for="orderSavedId" class="col-form-label">Order Id(ERP)</label>
+                    <input class="form-control" name="orderSavedId" type="text" id="orderSavedId" value="<%=paramsValue.orderSavedId%>" />
+                </div>
+                <div class="col-md-3">
+                    <label for="nuOrderNumber" class="col-form-label">Order Number(NuOrder)</label>
+                    <input class="form-control" name="nuOrderNumber" type="text" id="nuOrderNumber" value="<%=paramsValue.nuOrderNumber%>" />
+                </div>
+                <div class="col-md-3">
+                    <label for="status" class="col-form-label">Status</label>
+                    <select class="form-control" name="status" id="status">
+                        <option value="">Select Status</option>
+                        <option value="success" <% if(paramsValue.status == 'success') { %>selected<% } %>>Succeeded</option>
+                        <option value="failed" <% if(paramsValue.status == 'failed') { %>selected<% } %>>Failed</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label for="type" class="col-form-label">Type</label>
+                    <select class="form-control" name="type" id="type">
+                        <option value="">Select Type</option>
+                        <option value="create" <% if(paramsValue.type == 'create') { %>selected<% } %>>Created</option>
+                        <option value="update" <% if(paramsValue.type == 'update') { %>selected<% } %>>Updated</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label for="from" class="col-form-label">From</label>
+                    <input class="form-control" name="from" type="text" id="datepickerfrom" value="<%=paramsValue.from%>" />
+                </div>
+
+                <div class="col-md-3">
+                    <label for="to" class="col-form-label">To</label>
+                    <input class="form-control" name="to" type="text" id="datepickerto" value="<%=paramsValue.to%>" />
+                </div>
+            </div>
+
+            <div class="form-group row">
+                <div class="col-md-6">
+                    <button class="btn btn-primary" id="submitBtn" type="submit">
+                        Submit
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-body">
+                <h4 class="card-title">Logs Details</h4>
+                <div class="table-responsive">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th scope="col">Store Name</th>
+                                <th scope="col">Type</th>
+                                <th scope="col">Order Id(ERP)</th>
+                                <th scope="col">Order Number(NuOrder)</th>
+                                <th scope="col">Status</th>
+                                <th scope="col">Updated On</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% if (data.length> 0 ) { %>
+                                <% data.forEach(item=> {%>
+
+                                    <tr>
+                                        <td>
+                                            <%=item.store.name%>
+                                                <%=item.store.url && `(${item.store.url})`%>
+                                        </td>
+
+                                        <td>
+                                            <%=item.type %>
+                                        </td>
+                                        <td>
+                                            <%=item.erpOrderId %>
+                                        </td>
+                                        <td>
+                                            <%=item.nuOrderNumber %>
+                                        </td>
+                                        <td>
+                                            <%=(item.status) %>
+                                            <button data-msg="<%=item.msg%>" data-log="<%=JSON.stringify(item.data)%>" class="logData">
+                                                View All
+                                            </button>
+                                        </td>
+                                        <td>
+                                            <%=dateView(item.createdAt)%>
+                                        </td>
+                                    </tr>
+                                    <% })} else { %>
+                                        <tr>
+                                            <td colspan="6">No Record Found</td>
+                                        </tr>
+                                        <% } %>
+                        </tbody>
+                    </table>
+                    <%- include('../element/pagination', {current: page_id || 1, pages: totalPages}); %>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="logModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Log</h5>
+                <button type="button" id="btn-close">X</button>
+            </div>
+            <div class="modal-body" style="max-height: 300px; overflow-x: auto" id="logData"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(function() {
+        $("#datepickerfrom").datepicker({
+            dateFormat: "yy-mm-dd"
+        });
+        $("#datepickerto").datepicker({
+            dateFormat: "yy-mm-dd"
+        });
+
+        $(".logData").on("click", function() {
+            $("#logData").html($(this).attr("data-log"));
+            $("#exampleModalLabel").html('Log: ' + $(this).attr("data-msg"));
+            $("#logModal").show();
+        });
+
+        $("#btn-close").on("click", function() {
+            $("#logModal").hide();
+        });
+    });
+</script>
+<style>
+    .active-button {
+        background: #1e88e5;
+        color: #fff;
+    }
+</style>

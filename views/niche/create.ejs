@@ -1,0 +1,98 @@
+<div class="row page-titles">
+  <div class="col-md-12">
+    <a class="btn btn-primary float-right" href="/niche/servers"
+      ><i class="fas fa-list"></i> Server List</a
+    >
+  </div>
+</div>
+<div class="card">
+  <div class="card-body">
+    <div class="d-md-flex no-block align-items-center">
+      <div>
+        <h4 class="card-title">Create New Server</h4>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-sm-8">
+        <form class="form" action="/niche/save" id="formData">
+          <% if(data.id) { %>
+          <input name="id" value="<%=data.id%>" type="hidden" />
+          <% } %>
+          <div class="form-group row">
+            <div class="col-md-6">
+              <label for="name" class="col-form-label">Name</label>
+              <input
+                class="form-control"
+                name="name"
+                type="text"
+                id="name"
+                value="<%=data.name%>"
+              />
+            </div>
+
+            <div class="col-md-6">
+              <label for="url" class="col-form-label">URL</label>
+              <input
+                class="form-control"
+                name="url"
+                type="text"
+                id="url"
+                value="<%=data.url%>"
+              />
+            </div>
+          </div>
+          <div class="form-group row">
+            <div class="col-md-6">
+              <label for="username" class="col-form-label">User Name</label>
+              <input
+                class="form-control"
+                name="username"
+                type="text"
+                id="username"
+                value="<%=data.username%>"
+              />
+            </div>
+
+            <div class="col-md-6">
+              <label for="password" class="col-form-label">Password</label>
+              <input
+                class="form-control"
+                name="password"
+                type="password"
+                id="password"
+                value="<%=data.password%>"
+              />
+            </div>
+          </div>
+          <div class="form-group row">
+            <div class="col-md-6">
+              <label for="variant" class="col-form-label">variant</label>
+              <input
+                class="form-control"
+                name="variant"
+                type="text"
+                id="variant"
+                value="<%=data.variant%>"
+              />
+            </div>
+
+            <div class="col-md-6"></div>
+          </div>
+          <div class="form-group row">
+            <div class="col-md-12">
+              <label class="custom-control custom-checkbox">
+                <input type="checkbox" class="custom-control-input"
+                name="isActive" id="isActive" data-ref="isActive"
+                <%=data.isActive === true && 'checked'%> />
+                <span class="custom-control-label">Active</span>
+              </label>
+            </div>
+          </div>
+          <button class="btn btn-primary" id="submitBtn" type="submit">
+            Save
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
